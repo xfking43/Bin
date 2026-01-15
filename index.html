@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PROBanWeb</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(900px 500px at 10% -10%,#3b0a0a,transparent 60%),
+             radial-gradient(900px 500px at 90% 10%,#7c2d12,transparent 55%),
+             #020617;
+  font-family:Segoe UI,Arial,sans-serif;
+}
+.card{
+  width:420px;
+  background:#0b1220;
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 40px 80px rgba(0,0,0,.7);
+  color:#e5e7eb;
+  text-align:center;
+}
+h1{margin:0;color:#ef4444}
+.dev{font-size:12px;color:#9ca3af;margin:6px 0 18px}
+input{
+  width:100%;
+  padding:15px;
+  border-radius:14px;
+  border:1px solid #374151;
+  background:#020617;
+  color:#e5e7eb;
+  margin-bottom:16px;
+}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:10px;
+  border:none;
+  border-radius:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+.b1{background:#ef4444}
+.b2{background:#f97316}
+.b3{background:#dc2626}
+.b4{background:#7c2d12}
+.b5{background:#991b1b}
+.tg{background:#020617;color:#e5e7eb;border:1px solid #374151}
+.note{font-size:11px;color:#9ca3af;margin-top:14px}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h1>PROBanWeb</h1>
+<div class="dev">Extreme WhatsApp Abuse Reporting</div>
+
+<input id="num" placeholder="+93XXXXXXXXX">
+
+<button class="b1" onclick="send(1)">🚫 Massive Spam & Bot Automation</button>
+<button class="b2" onclick="send(2)">⚠️ Financial Scam & Fraud Network</button>
+<button class="b3" onclick="send(3)">🔞 Illegal / Dangerous Content</button>
+<button class="b4" onclick="send(4)">⛔ Threats, Harassment & Extortion</button>
+<button class="b5" onclick="send(5)">🚨 Repeat Offender – Permanent Action</button>
+
+<button class="tg" onclick="tg()">📢 Telegram @ProTech43</button>
+
+<div class="note">
+User sends report manually • Final decision by WhatsApp
+</div>
+</div>
+
+<script>
+function send(t){
+ let n=document.getElementById('num').value.trim();
+ if(!n){alert('Enter WhatsApp number with country code');return;}
+
+ let s='',b='';
+
+ if(t==1){
+ s='URGENT: Large-Scale Automated Spam & Bot Network';
+ b=`Dear WhatsApp Trust & Safety Team,
+
+I am submitting this report to urgently bring to your attention the WhatsApp number ${n}, which is actively involved in large-scale spam distribution and automated messaging behavior.
+
+This number appears to be part of an organized spam or bot network, sending repetitive, unsolicited messages to multiple users within a very short time frame. The messaging patterns strongly suggest the use of automation tools, scripts, or unauthorized third-party software.
+
+Such activity severely violates WhatsApp’s Terms of Service, anti-spam policies, and user safety standards. It degrades the platform experience and poses a serious risk to users.
+
+I respectfully request an immediate and thorough manual investigation of this account, including message patterns, automation indicators, and associated accounts. If confirmed, I strongly recommend strict enforcement action, including permanent restriction.
+
+Thank you for protecting the WhatsApp community.`;
+ }
+
+ if(t==2){
+ s='CRITICAL: Financial Scam, Fraud & Social Engineering';
+ b=`Dear WhatsApp Support and Security Team,
+
+I am reporting the WhatsApp number ${n} for suspected financial fraud, scam operations, and social engineering activities.
+
+This number is actively attempting to deceive users through false claims, impersonation, and misleading information with the intent to extract money or sensitive personal data. Such behavior may include fake investment schemes, phishing attempts, or payment fraud.
+
+These actions pose a serious threat to user safety and trust and may expose vulnerable individuals to financial loss. This conduct represents a severe violation of WhatsApp’s safety, integrity, and fraud prevention policies.
+
+I urgently request a detailed investigation of this account, associated conversations, and linked activity. Immediate suspension or permanent enforcement should be considered if these violations are confirmed.
+
+Kind regards.`;
+ }
+
+ if(t==3){
+ s='SEVERE VIOLATION: Illegal, Harmful or Prohibited Content';
+ b=`Dear WhatsApp Safety Team,
+
+I am submitting a serious abuse report regarding the WhatsApp number ${n} for distributing or promoting illegal, harmful, or prohibited content.
+
+The material associated with this account is extremely concerning and may involve content that violates legal regulations and WhatsApp’s strict content policies. Such behavior creates potential harm to users and undermines platform safety.
+
+Given the severity of this violation, I strongly urge WhatsApp to perform an immediate manual review of this account, including message history and shared media.
+
+If confirmed, decisive enforcement action should be taken without delay to prevent further harm.
+
+Thank you for your attention to this critical matter.`;
+ }
+
+ if(t==4){
+ s='IMMEDIATE ACTION REQUIRED: Threats, Harassment & Intimidation';
+ b=`Dear WhatsApp Support Team,
+
+I am reporting the WhatsApp number ${n} for repeated harassment, intimidation, and threatening behavior.
+
+This account has been used to send abusive messages that cause fear, emotional distress, and potential safety concerns. Such actions directly violate WhatsApp’s harassment and abuse policies and create an unsafe environment for users.
+
+This behavior appears intentional and persistent rather than accidental. I respectfully request an urgent manual investigation and appropriate enforcement measures, including restriction or permanent ban if violations are confirmed.
+
+Thank you for helping maintain a safe communication platform.`;
+ }
+
+ if(t==5){
+ s='REPEAT OFFENDER: Multiple & Ongoing Policy Violations';
+ b=`Dear WhatsApp Trust & Safety Team,
+
+I am submitting this report regarding the WhatsApp number ${n}, which appears to be a repeat offender involved in multiple ongoing violations of WhatsApp policies.
+
+Despite previous reports and warnings, this number continues to engage in abusive, harmful, or policy-breaking behavior, indicating deliberate disregard for WhatsApp’s rules and community standards.
+
+Given the repeated nature of these violations, I strongly request a comprehensive manual review of this account and consideration of permanent enforcement action to prevent further abuse.
+
+Thank you for your continued efforts in safeguarding users and enforcing platform integrity.`;
+ }
+
+ location.href=`mailto:support@whatsapp.com?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+}
+
+function tg(){
+ window.open('https://t.me/ProTech43','_blank');
+}
+</script>
+</body>
+</html> 
